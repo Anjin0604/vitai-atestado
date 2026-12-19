@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Atestado e Declaração - 2 vias</title>
+<title>Atestado e Declaração - 2 vias (A4 Deitado)</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -23,75 +23,75 @@
   .btn-pdf{background:#d9534f}.btn-imprimir{background:#004a99}.btn-whatsapp{background:#25D366}.btn-limpar{background:#888}
   .folha-wrapper{width:100%;display:flex;justify-content:center;padding:20px 0;overflow:hidden}
 
-  /* ===== FOLHA A4 RETRATO COM 2 VIAS EMPILHADAS ===== */
+  /* ===== FOLHA A4 PAISAGEM (DEITADA) COM 2 VIAS LADO A LADO ===== */
   .folha{
-    width:210mm;
-    height:297mm;
-    padding:5mm 8mm;
+    width:297mm;
+    height:210mm;
+    padding:6mm 8mm;
     background:#fff!important;
     color:#000!important;
     box-shadow:0 2px 8px rgba(0,0,0,.15);
     transform-origin:top left;
     flex-shrink:0;
     display:flex;
-    flex-direction:column;
-    gap:4mm;
+    flex-direction:row;
+    gap:6mm;
     justify-content:space-between;
   }
 
   .via{
-    width:100%;
-    height:calc(50% - 2mm);
+    width:calc(50% - 3mm);
+    height:100%;
     border:1px solid #000;
-    padding:2.5mm 3.5mm;
+    padding:3mm 4mm;
     display:flex;
     flex-direction:column;
     justify-content:space-between;
-    font-size:6.5pt;
+    font-size:7.5pt;
     overflow:hidden;
   }
 
-  @page{size:A4 portrait;margin:0}
+  @page{size:A4 landscape;margin:0}
 
   .cabecalho{display:flex;justify-content:space-between;align-items:center;margin-bottom:2mm;gap:8px}
   .cabecalho-esq{display:flex;align-items:center;gap:8px}
-  .cabecalho-texto{font-size:5.5pt;line-height:1.15}
-  .logo-box-rio{width:65px;height:34px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-  .logo-box-sus{width:48px;height:30px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .cabecalho-texto{font-size:6.5pt;line-height:1.15}
+  .logo-box-rio{width:75px;height:40px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .logo-box-sus{width:55px;height:35px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .logo-rio-img{width:100%;height:100%;object-fit:contain;display:block}
   .logo-sus-img{width:100%;height:100%;object-fit:contain;display:block}
   .fallback-logo{font-size:5pt;font-weight:bold;color:#333;text-align:center;line-height:1.1}
 
-  .titulo{text-align:center;font-weight:bold;font-size:9pt;margin:1.5mm 0;letter-spacing:1px}
-  .tabela-dados{width:100%;border-collapse:collapse;margin-bottom:1.5mm;font-size:6.5pt}
-  .tabela-dados td{border:1px solid #000;padding:1px 4px;vertical-align:top;height:11px}
-  .tabela-dados .label{font-weight:bold;font-size:5.5pt;display:block}
+  .titulo{text-align:center;font-weight:bold;font-size:10pt;margin:2mm 0;letter-spacing:1px}
+  .tabela-dados{width:100%;border-collapse:collapse;margin-bottom:2mm;font-size:7.5pt}
+  .tabela-dados td{border:1px solid #000;padding:1px 5px;vertical-align:top;height:14px}
+  .tabela-dados .label{font-weight:bold;font-size:6.5pt;display:block}
   .tabela-dados .col50{width:50%}
-  .caixa-descricao{border:1px solid #000;padding:2mm;font-size:6.5pt;flex:1;position:relative;min-height:40mm}
-  .caixa-descricao .label-desc{font-weight:bold;margin-bottom:1mm}
-  .caixa-descricao .texto{margin-bottom:1mm}
-  .caixa-descricao .centralizado{text-align:center;font-size:6pt;margin:1mm 0 1.5mm 0}
-  .item-check{display:flex;align-items:flex-start;margin-bottom:1.5mm;gap:4px}
-  .checkbox{width:8px;height:8px;border:1px solid #000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:6pt;font-weight:bold;line-height:1}
+  .caixa-descricao{border:1px solid #000;padding:2.5mm;font-size:7.5pt;flex:1;position:relative;min-height:55mm}
+  .caixa-descricao .label-desc{font-weight:bold;margin-bottom:1.5mm}
+  .caixa-descricao .texto{margin-bottom:1.5mm}
+  .caixa-descricao .centralizado{text-align:center;font-size:7pt;margin:1mm 0 2mm 0}
+  .item-check{display:flex;align-items:flex-start;margin-bottom:2mm;gap:5px}
+  .checkbox{width:10px;height:10px;border:1px solid #000;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;font-size:7pt;font-weight:bold;line-height:1}
   .checkbox.marcado::after{content:"X"}
-  .linha-longa{border-bottom:1px solid #000;display:block;width:100%;height:7px;margin-top:1mm}
-  .carimbo-area{height:12mm;position:relative}
-  .carimbo{position:absolute;left:30%;bottom:0;transform:rotate(-15deg);font-size:5.5pt;line-height:1.1;text-align:center;display:none}
+  .linha-longa{border-bottom:1px solid #000;display:block;width:100%;height:10px;margin-top:1.5mm}
+  .carimbo-area{height:18mm;position:relative}
+  .carimbo{position:absolute;left:30%;bottom:0;transform:rotate(-15deg);font-size:6.5pt;line-height:1.1;text-align:center;display:none}
   .carimbo.ativo{display:block}
-  .data-direita{text-align:right;font-size:6pt;margin:1.5mm 0 2mm 0}
-  .assinatura-linha{border-top:1px solid #000;width:60%;margin:0 auto 1mm auto}
-  .assinatura-texto{text-align:center;font-size:5.5pt;line-height:1.15;margin-bottom:1.5mm}
-  .assinatura-texto strong{font-size:6pt}
-  .notas{font-size:5pt;line-height:1.2}.notas p{margin:0 0 .3mm 0}
-  .unidade-central{text-align:center;font-size:5pt;margin-top:.3mm}
-  .rodape-sistema{text-align:center;font-size:4pt;color:#333!important;margin-top:.5mm}
+  .data-direita{text-align:right;font-size:7pt;margin:2mm 0 3mm 0}
+  .assinatura-linha{border-top:1px solid #000;width:62%;margin:0 auto 1.5mm auto}
+  .assinatura-texto{text-align:center;font-size:6.5pt;line-height:1.2;margin-bottom:2mm}
+  .assinatura-texto strong{font-size:7pt}
+  .notas{font-size:6pt;line-height:1.25}.notas p{margin:0 0 .5mm 0}
+  .unidade-central{text-align:center;font-size:6pt;margin-top:.5mm}
+  .rodape-sistema{text-align:center;font-size:5pt;color:#333!important;margin-top:1mm}
   .oculto{display:none!important}
 
   @media print{
     html,body{background:#fff!important;color:#000!important}
     .formulario,.botoes{display:none!important}
     .folha-wrapper{padding:0;display:block;overflow:visible}
-    .folha{width:210mm;height:297mm;box-shadow:none;transform:none!important;margin:0 auto}
+    .folha{width:297mm;height:210mm;box-shadow:none;transform:none!important;margin:0 auto}
   }
 </style>
 </head>
@@ -131,8 +131,8 @@
     <div class="full"><label>Carimbo (opcional)</label><textarea id="f_carimbo" oninput="atualizar()"></textarea></div>
   </div>
   <div class="botoes">
-    <button class="btn btn-pdf" onclick="baixarPDF()">📄 Baixar PDF (2 vias)</button>
-    <button class="btn btn-imprimir" onclick="imprimir()">🖨️ Imprimir (2 vias)</button>
+    <button class="btn btn-pdf" onclick="baixarPDF()">📄 Baixar PDF (Deitado)</button>
+    <button class="btn btn-imprimir" onclick="imprimir()">🖨️ Imprimir (Deitado)</button>
     <button class="btn btn-whatsapp" onclick="enviarWhatsApp()">📱 WhatsApp</button>
     <button class="btn btn-limpar" onclick="limparFormulario()">Limpar</button>
   </div>
@@ -169,16 +169,16 @@
           <div class="item-check"><span class="checkbox via-ck_afast"></span><span>deve ser afastado do trabalho pelo período de <span class="via-d_dias"></span> (<span class="via-d_dias_ext"></span>) dias a partir de <span class="via-d_inicio"></span> por motivo de doença.</span></div>
           <div class="item-check"><span class="checkbox via-ck_port"></span><span>é portador de</span></div>
           <div class="linha-longa"></div><div class="linha-longa"></div><div class="linha-longa"></div>
-          <div class="item-check" style="margin-top:1.5mm;"><span class="checkbox via-ck_ativ"></span><span>está apto a realizar atividades físicas e desportivas.</span></div>
+          <div class="item-check" style="margin-top:2mm;"><span class="checkbox via-ck_ativ"></span><span>está apto a realizar atividades físicas e desportivas.</span></div>
           <div class="item-check"><span class="checkbox via-ck_func"></span><span>está apto a exercer a função de <span class="via-d_descricao"></span></span></div>
           <div class="linha-longa" style="width:80%"></div>
           <div class="carimbo-area"><div class="carimbo via-d_carimbo"></div></div>
         </div>
         <div class="caixa-descricao oculto via-corpo_declaracao">
           <div class="label-desc">Declaração</div>
-          <div class="texto" style="margin-top:2mm">DECLARO PARA OS DEVIDOS FINS QUE O(A) PACIENTE <strong><span class="via-d_nome_dec"></span></strong></div>
+          <div class="texto" style="margin-top:3mm">DECLARO PARA OS DEVIDOS FINS QUE O(A) PACIENTE <strong><span class="via-d_nome_dec"></span></strong></div>
           <div class="texto">compareceu a esta Unidade de Saúde no dia <strong><span class="via-d_data_dec"></span></strong>, no horário de <strong><span class="via-d_hora_chegada"></span></strong> às <strong><span class="via-d_hora_saida"></span></strong>.</div>
-          <div class="texto" style="margin-top:1.5mm"><span class="via-d_obs"></span></div>
+          <div class="texto" style="margin-top:2mm"><span class="via-d_obs"></span></div>
           <div class="linha-longa"></div><div class="linha-longa"></div>
           <div class="carimbo-area"><div class="carimbo via-d_carimbo_dec"></div></div>
         </div>
@@ -223,16 +223,16 @@
           <div class="item-check"><span class="checkbox via-ck_afast"></span><span>deve ser afastado do trabalho pelo período de <span class="via-d_dias"></span> (<span class="via-d_dias_ext"></span>) dias a partir de <span class="via-d_inicio"></span> por motivo de doença.</span></div>
           <div class="item-check"><span class="checkbox via-ck_port"></span><span>é portador de</span></div>
           <div class="linha-longa"></div><div class="linha-longa"></div><div class="linha-longa"></div>
-          <div class="item-check" style="margin-top:1.5mm;"><span class="checkbox via-ck_ativ"></span><span>está apto a realizar atividades físicas e desportivas.</span></div>
+          <div class="item-check" style="margin-top:2mm;"><span class="checkbox via-ck_ativ"></span><span>está apto a realizar atividades físicas e desportivas.</span></div>
           <div class="item-check"><span class="checkbox via-ck_func"></span><span>está apto a exercer a função de <span class="via-d_descricao"></span></span></div>
           <div class="linha-longa" style="width:80%"></div>
           <div class="carimbo-area"><div class="carimbo via-d_carimbo"></div></div>
         </div>
         <div class="caixa-descricao oculto via-corpo_declaracao">
           <div class="label-desc">Declaração</div>
-          <div class="texto" style="margin-top:2mm">DECLARO PARA OS DEVIDOS FINS QUE O(A) PACIENTE <strong><span class="via-d_nome_dec"></span></strong></div>
+          <div class="texto" style="margin-top:3mm">DECLARO PARA OS DEVIDOS FINS QUE O(A) PACIENTE <strong><span class="via-d_nome_dec"></span></strong></div>
           <div class="texto">compareceu a esta Unidade de Saúde no dia <strong><span class="via-d_data_dec"></span></strong>, no horário de <strong><span class="via-d_hora_chegada"></span></strong> às <strong><span class="via-d_hora_saida"></span></strong>.</div>
-          <div class="texto" style="margin-top:1.5mm"><span class="via-d_obs"></span></div>
+          <div class="texto" style="margin-top:2mm"><span class="via-d_obs"></span></div>
           <div class="linha-longa"></div><div class="linha-longa"></div>
           <div class="carimbo-area"><div class="carimbo via-d_carimbo_dec"></div></div>
         </div>
@@ -295,22 +295,17 @@ function aguardarImagens(){
 }
 async function imprimir(){await aguardarImagens();window.print();}
 
-/* ===== GERAÇÃO DO PDF CORRIGIDA (A4 RETRATO, 1 PÁGINA, SEM CORTE) ===== */
 async function baixarPDF(){
   await aguardarImagens();
   const el = document.getElementById("folha");
   const tipo = val("f_tipo");
   
-  // Remove a escala mobile e garante o tamanho A4 real
   const oldTransform = el.style.transform;
   el.style.transform = "none";
   const oldWrapperHeight = el.parentElement.style.height;
   el.parentElement.style.height = "auto";
-  
-  // Dá um tempo para o layout recalcular
   await new Promise(r => setTimeout(r, 100));
   
-  // Captura a folha em escala 2 (alta definição)
   const canvas = await html2canvas(el, {
     scale: 2,
     useCORS: true,
@@ -324,16 +319,15 @@ async function baixarPDF(){
   const imgData = canvas.toDataURL("image/jpeg", 0.98);
   const { jsPDF } = window.jspdf;
   const pdf = new jsPDF({
-    orientation: "portrait",
+    orientation: "landscape", // A4 DEITADO
     unit: "mm",
     format: "a4"
   });
   
-  // 210mm x 297mm exatos
-  pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+  // 297mm x 210mm exatos (paisagem)
+  pdf.addImage(imgData, "JPEG", 0, 0, 297, 210);
   pdf.save(tipo + "_2vias_" + (val("f_nome") || "paciente").replace(/\s+/g, "_").toLowerCase() + ".pdf");
   
-  // Restaura a escala mobile
   el.style.transform = oldTransform;
   el.parentElement.style.height = oldWrapperHeight;
   ajustarEscalaMobile();
@@ -359,7 +353,7 @@ function enviarWhatsApp(){
 function ajustarEscalaMobile(){
   const folha=document.getElementById("folha"),wrapper=document.querySelector(".folha-wrapper");
   if(!folha||!wrapper)return;
-  const ld=window.innerWidth-16,lf=210*3.7795;
+  const ld=window.innerWidth-16,lf=297*3.7795;
   if(ld<lf){const e=ld/lf;folha.style.transform=`scale(${e})`;wrapper.style.height=(folha.offsetHeight*e)+"px";wrapper.style.justifyContent="flex-start";}
   else{folha.style.transform="";wrapper.style.height="";wrapper.style.justifyContent="center";}
 }
