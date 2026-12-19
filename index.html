@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Atestado e Declaração - 2 vias</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   *{color-scheme:light only!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-sizing:border-box}
   html,body{background:#f2f2f2!important;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif;font-size:8pt;color:#000}
@@ -38,7 +39,6 @@
     justify-content:space-between;
   }
 
-  /* Cada via ocupa metade da altura */
   .via{
     width:100%;
     height:calc(50% - 2mm);
@@ -56,7 +56,6 @@
   .cabecalho{display:flex;justify-content:space-between;align-items:center;margin-bottom:2mm;gap:8px}
   .cabecalho-esq{display:flex;align-items:center;gap:8px}
   .cabecalho-texto{font-size:5.5pt;line-height:1.15}
-
   .logo-box-rio{width:65px;height:34px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .logo-box-sus{width:48px;height:30px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex-shrink:0}
   .logo-rio-img{width:100%;height:100%;object-fit:contain;display:block}
@@ -92,8 +91,7 @@
     html,body{background:#fff!important;color:#000!important}
     .formulario,.botoes{display:none!important}
     .folha-wrapper{padding:0;display:block;overflow:visible}
-    .folha{width:100%;height:auto;box-shadow:none;transform:none!important}
-    .via{height:140mm}
+    .folha{width:210mm;height:297mm;box-shadow:none;transform:none!important;margin:0 auto}
   }
 </style>
 </head>
@@ -148,18 +146,12 @@
         <div class="cabecalho">
           <div class="cabecalho-esq">
             <div class="logo-box-rio">
-              <img class="logo-rio-img"
-                   src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_rio.png"
-                   crossorigin="anonymous" alt="Rio Prefeitura Saúde"
-                   onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>Rio<br>Prefeitura<br>Saúde</span>'">
+              <img class="logo-rio-img" src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_rio.png" crossorigin="anonymous" alt="Rio Prefeitura Saúde" onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>Rio<br>Prefeitura<br>Saúde</span>'">
             </div>
             <div class="cabecalho-texto">PREFEITURA DA CIDADE DO RIO DE JANEIRO<br>Secretaria Municipal de Saúde</div>
           </div>
           <div class="logo-box-sus">
-            <img class="logo-sus-img"
-                 src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_sus.png"
-                 crossorigin="anonymous" alt="SUS"
-                 onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>SUS</span>'">
+            <img class="logo-sus-img" src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_sus.png" crossorigin="anonymous" alt="SUS" onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>SUS</span>'">
           </div>
         </div>
         <div class="titulo via-titulo">ATESTADO</div>
@@ -208,18 +200,12 @@
         <div class="cabecalho">
           <div class="cabecalho-esq">
             <div class="logo-box-rio">
-              <img class="logo-rio-img"
-                   src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_rio.png"
-                   crossorigin="anonymous" alt="Rio Prefeitura Saúde"
-                   onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>Rio<br>Prefeitura<br>Saúde</span>'">
+              <img class="logo-rio-img" src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_rio.png" crossorigin="anonymous" alt="Rio Prefeitura Saúde" onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>Rio<br>Prefeitura<br>Saúde</span>'">
             </div>
             <div class="cabecalho-texto">PREFEITURA DA CIDADE DO RIO DE JANEIRO<br>Secretaria Municipal de Saúde</div>
           </div>
           <div class="logo-box-sus">
-            <img class="logo-sus-img"
-                 src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_sus.png"
-                 crossorigin="anonymous" alt="SUS"
-                 onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>SUS</span>'">
+            <img class="logo-sus-img" src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_sus.png" crossorigin="anonymous" alt="SUS" onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>SUS</span>'">
           </div>
         </div>
         <div class="titulo via-titulo">ATESTADO</div>
@@ -267,7 +253,7 @@
 <script>
 function extenso(n){const num=parseInt(n);if(isNaN(num)||num<=0)return"";const u=["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove","dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove","vinte"];if(num<=20)return u[num];if(num<30)return"vinte e "+u[num-20];return num.toString();}
 function val(id){return document.getElementById(id)?.value?.trim()||"";}
-function setAll(cls, text){document.querySelectorAll("."+cls).forEach(el=>el.textContent=text||"");}
+function setAll(cls,text){document.querySelectorAll("."+cls).forEach(el=>el.textContent=text||"");}
 function atualizar(){
   const tipo=val("f_tipo"),nome=val("f_nome");
   document.querySelectorAll(".campo-atestado").forEach(el=>el.classList.toggle("oculto",tipo!=="atestado"));
@@ -276,21 +262,14 @@ function atualizar(){
   document.querySelectorAll(".via-corpo_declaracao").forEach(el=>el.classList.toggle("oculto",tipo!=="declaracao"));
   document.querySelectorAll(".via-notas_atestado").forEach(el=>el.classList.toggle("oculto",tipo!=="atestado"));
   document.querySelectorAll(".via-notas_declaracao").forEach(el=>el.classList.toggle("oculto",tipo!=="declaracao"));
-  setAll("via-titulo", tipo==="atestado"?"ATESTADO":"DECLARAÇÃO DE COMPARECIMENTO");
-  setAll("via-d_nome", nome); setAll("via-d_nome2", nome); setAll("via-d_nome_dec", nome);
-  setAll("via-d_nome_social", val("f_nome_social"));
-  setAll("via-d_cpf", val("f_cpf"));
-  setAll("via-d_nascimento", val("f_nascimento"));
-  setAll("via-d_unidade", val("f_unidade"));
-  setAll("via-d_unidade_rodape", val("f_unidade"));
-  setAll("via-d_data_doc", val("f_data_doc"));
-  setAll("via-d_data_dec", val("f_data_doc"));
-  setAll("via-d_medico", val("f_medico"));
-  setAll("via-d_especialidade", val("f_especialidade"));
-  setAll("via-d_crm", val("f_crm"));
-  setAll("via-d_fins", val("f_fins"));
-  const dias=val("f_dias"); setAll("via-d_dias", dias); setAll("via-d_dias_ext", extenso(dias));
-  setAll("via-d_inicio", val("f_inicio"));
+  setAll("via-titulo",tipo==="atestado"?"ATESTADO":"DECLARAÇÃO DE COMPARECIMENTO");
+  setAll("via-d_nome",nome);setAll("via-d_nome2",nome);setAll("via-d_nome_dec",nome);
+  setAll("via-d_nome_social",val("f_nome_social"));setAll("via-d_cpf",val("f_cpf"));setAll("via-d_nascimento",val("f_nascimento"));
+  setAll("via-d_unidade",val("f_unidade"));setAll("via-d_unidade_rodape",val("f_unidade"));
+  setAll("via-d_data_doc",val("f_data_doc"));setAll("via-d_data_dec",val("f_data_doc"));
+  setAll("via-d_medico",val("f_medico"));setAll("via-d_especialidade",val("f_especialidade"));setAll("via-d_crm",val("f_crm"));
+  setAll("via-d_fins",val("f_fins"));
+  const dias=val("f_dias");setAll("via-d_dias",dias);setAll("via-d_dias_ext",extenso(dias));setAll("via-d_inicio",val("f_inicio"));
   const opcao=document.querySelector('input[name="opcao"]:checked')?.value||"";
   setAll("via-d_descricao",(opcao==="funcao"||opcao==="portador")?val("f_descricao"):"");
   ["via-ck_afast","via-ck_port","via-ck_ativ","via-ck_func"].forEach(cls=>document.querySelectorAll("."+cls).forEach(el=>el.classList.remove("marcado")));
@@ -298,9 +277,7 @@ function atualizar(){
   if(opcao==="portador")document.querySelectorAll(".via-ck_port").forEach(el=>el.classList.add("marcado"));
   if(opcao==="atividade")document.querySelectorAll(".via-ck_ativ").forEach(el=>el.classList.add("marcado"));
   if(opcao==="funcao")document.querySelectorAll(".via-ck_func").forEach(el=>el.classList.add("marcado"));
-  setAll("via-d_hora_chegada", val("f_hora_chegada"));
-  setAll("via-d_hora_saida", val("f_hora_saida"));
-  setAll("via-d_obs", val("f_obs"));
+  setAll("via-d_hora_chegada",val("f_hora_chegada"));setAll("via-d_hora_saida",val("f_hora_saida"));setAll("via-d_obs",val("f_obs"));
   const c=val("f_carimbo");
   document.querySelectorAll(".via-d_carimbo, .via-d_carimbo_dec").forEach(el=>{
     if(c){el.innerHTML=c.replace(/\n/g,"<br>");el.classList.add("ativo");}
@@ -317,23 +294,51 @@ function aguardarImagens(){
   return Promise.all(imgs.map(img=>img.complete&&img.naturalWidth>0?Promise.resolve():new Promise(r=>{img.onload=r;img.onerror=r;})));
 }
 async function imprimir(){await aguardarImagens();window.print();}
+
+/* ===== GERAÇÃO DO PDF CORRIGIDA (A4 RETRATO, 1 PÁGINA, SEM CORTE) ===== */
 async function baixarPDF(){
   await aguardarImagens();
-  const el=document.getElementById("folha"),tipo=val("f_tipo");
-  const transformAnterior=el.style.transform;
-  const heightAnterior=el.parentElement.style.height;
-  el.style.transform="none"; el.parentElement.style.height="auto";
-  await new Promise(r=>setTimeout(r,50));
-  html2pdf().set({
-    margin:0,
-    filename:tipo+"_2vias_"+(val("f_nome")||"paciente").replace(/\s+/g,"_").toLowerCase()+".pdf",
-    image:{type:"jpeg",quality:.98},
-    html2canvas:{scale:2,useCORS:true,backgroundColor:"#ffffff"},
-    jsPDF:{unit:"mm",format:"a4",orientation:"portrait"}
-  }).from(el).save().then(()=>{
-    el.style.transform=transformAnterior; el.parentElement.style.height=heightAnterior; ajustarEscalaMobile();
+  const el = document.getElementById("folha");
+  const tipo = val("f_tipo");
+  
+  // Remove a escala mobile e garante o tamanho A4 real
+  const oldTransform = el.style.transform;
+  el.style.transform = "none";
+  const oldWrapperHeight = el.parentElement.style.height;
+  el.parentElement.style.height = "auto";
+  
+  // Dá um tempo para o layout recalcular
+  await new Promise(r => setTimeout(r, 100));
+  
+  // Captura a folha em escala 2 (alta definição)
+  const canvas = await html2canvas(el, {
+    scale: 2,
+    useCORS: true,
+    backgroundColor: "#ffffff",
+    width: el.scrollWidth,
+    height: el.scrollHeight,
+    windowWidth: el.scrollWidth,
+    windowHeight: el.scrollHeight
   });
+  
+  const imgData = canvas.toDataURL("image/jpeg", 0.98);
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF({
+    orientation: "portrait",
+    unit: "mm",
+    format: "a4"
+  });
+  
+  // 210mm x 297mm exatos
+  pdf.addImage(imgData, "JPEG", 0, 0, 210, 297);
+  pdf.save(tipo + "_2vias_" + (val("f_nome") || "paciente").replace(/\s+/g, "_").toLowerCase() + ".pdf");
+  
+  // Restaura a escala mobile
+  el.style.transform = oldTransform;
+  el.parentElement.style.height = oldWrapperHeight;
+  ajustarEscalaMobile();
 }
+
 function enviarWhatsApp(){
   const tipo=val("f_tipo"),nome=val("f_nome"),unidade=val("f_unidade"),dataDoc=val("f_data_doc"),medico=val("f_medico"),crm=val("f_crm");
   let t=tipo==="atestado"?"*ATESTADO MÉDICO - SMS RJ*\n\n":"*DECLARAÇÃO DE COMPARECIMENTO - SMS RJ*\n\n";
