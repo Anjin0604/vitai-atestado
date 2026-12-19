@@ -23,11 +23,46 @@
   .folha-wrapper{width:100%;display:flex;justify-content:center;padding:20px 0;overflow:hidden}
   .folha{width:210mm;min-height:297mm;padding:12mm 14mm 10mm 14mm;background:#fff!important;color:#000!important;box-shadow:0 2px 8px rgba(0,0,0,.15);transform-origin:top left;flex-shrink:0}
   @page{size:A4 landscape;margin:10mm}
-  .cabecalho{display:flex;justify-content:space-between;align-items:center;margin-bottom:6mm}
+  
+  /* ===== CABEÇALHO E ENCAIXE DAS IMAGENS ===== */
+  .cabecalho{display:flex;justify-content:space-between;align-items:center;margin-bottom:6mm;gap:12px}
   .cabecalho-esq{display:flex;align-items:center;gap:12px}
   .cabecalho-texto{font-size:8.5pt;line-height:1.25}
-  .logo-rio-png{height:60px;width:auto;object-fit:contain;display:block}
-  .logo-sus-png{height:46px;width:auto;object-fit:contain;display:block}
+  
+  /* Container que recorta o excesso de espaço branco da foto */
+  .logo-box-rio{
+    width: 110px;
+    height: 60px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-box-sus{
+    width: 85px;
+    height: 50px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-rio-img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  .logo-sus-img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+  /* Fallback de texto se a imagem falhar */
+  .fallback-logo{font-size:7pt;font-weight:bold;color:#333;text-align:center;line-height:1.1}
+
   .titulo{text-align:center;font-weight:bold;font-size:12pt;margin:4mm 0;letter-spacing:1px}
   .tabela-dados{width:100%;border-collapse:collapse;margin-bottom:4mm;font-size:8.5pt}
   .tabela-dados td{border:1px solid #000;padding:2px 6px;vertical-align:top;height:20px}
@@ -105,12 +140,27 @@
 
 <div class="folha-wrapper">
   <div class="folha" id="folha">
+    
+    <!-- CABEÇALHO COM CONTAINERS PARA ENCAIXAR AS IMAGENS -->
     <div class="cabecalho">
       <div class="cabecalho-esq">
-        <img class="logo-rio-img" id="logo-rio" src="logo_rio.png" alt="Rio Prefeitura Saúde">
+        <div class="logo-box-rio">
+          <img class="logo-rio-img" id="logo-rio"
+               src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_rio.png"
+               crossorigin="anonymous"
+               alt="Rio Prefeitura Saúde"
+               onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>Rio<br>Prefeitura<br>Saúde</span>'">
+        </div>
         <div class="cabecalho-texto">PREFEITURA DA CIDADE DO RIO DE JANEIRO<br>Secretaria Municipal de Saúde</div>
       </div>
-      <img class="logo-sus-img" id="logo-sus" src="logo_sus.png" alt="SUS">
+      
+      <div class="logo-box-sus">
+        <img class="logo-sus-img" id="logo-sus"
+             src="https://raw.githubusercontent.com/Anjin0604/vitai-atestado/main/logo_sus.png"
+             crossorigin="anonymous"
+             alt="SUS"
+             onerror="this.style.display='none'; this.parentNode.innerHTML='<span class=\'fallback-logo\'>SUS</span>'">
+      </div>
     </div>
 
     <div class="titulo" id="d_titulo">ATESTADO</div>
